@@ -10,21 +10,31 @@ const allProducts = [
 
 export default function ProductsPage() {
   return (
-    <main className="container mx-auto px-4 py-12">
-      <h1 className="text-4xl font-bold mb-8 text-blue-600">Tous nos produits</h1>
-      <div className="grid md:grid-cols-4 gap-6">
-        {allProducts.map((product) => (
-          <div key={product.id} className="bg-white rounded-xl shadow p-4">
-            <div className="relative h-48 mb-4">
-              <Image src={product.image} alt={product.name} fill className="object-cover rounded" />
+    <main className="min-h-screen py-12 bg-gradient-to-br from-blue-50 via-white to-yellow-50">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-12">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-blue-600">Tous nos produits</h1>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            Découvrez notre collection de produits personnalisables. Choisissez votre favori et créez quelque chose d'unique !
+          </p>
+        </div>
+        <div className="grid md:grid-cols-4 gap-8">
+          {allProducts.map((product) => (
+            <div key={product.id} className="bg-white rounded-2xl shadow-xl overflow-hidden hover:scale-105 hover:shadow-2xl transition-all duration-300 group">
+              <div className="relative h-48 overflow-hidden">
+                <Image src={product.image} alt={product.name} fill className="object-cover group-hover:scale-110 transition-transform duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+              </div>
+              <div className="p-6">
+                <h3 className="font-bold text-lg text-gray-800 mb-2">{product.name}</h3>
+                <p className="text-gray-600 mb-4">${product.price}</p>
+                <Link href={`/product/${product.id}`} className="btn-primary inline-block w-full text-center py-2 font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200">
+                  🎨 Personnaliser
+                </Link>
+              </div>
             </div>
-            <h3 className="font-bold text-lg">{product.name}</h3>
-            <p className="text-gray-600">${product.price}</p>
-            <Link href={`/product/${product.id}`} className="btn-primary inline-block mt-3 w-full text-center text-sm">
-              Personnaliser
-            </Link>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </main>
   );
