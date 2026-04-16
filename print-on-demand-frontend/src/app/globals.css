@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+:root {
+  --primary-yellow: #facc15;
+  --primary-blue: #3b82f6;
+  --white: #ffffff;
+  --light-gray: #f3f4f6;
+}
+
+body {
+  background: linear-gradient(135deg, #fefce8 0%, #ffffff 100%);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.btn-primary {
+  background-color: var(--primary-blue);
+  color: white;
+  padding: 0.5rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.btn-primary:hover {
+  background-color: #2563eb;
+  transform: scale(1.02);
+}
+
+.btn-secondary {
+  background-color: var(--primary-yellow);
+  color: #1e293b;
+  padding: 0.5rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 600;
+}
